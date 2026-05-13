@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Musisi Cathy Damalie 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8CC80;
+    --gold-pale: #F5E9C4;
+    --gold-deep: #8A6820;
+    --cream: #FDFAF3;
+    --ivory: #F7F0DC;
+    --dark: #1A1209;
+    --mid: #4A3A18;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  section { position: relative; z-index: 1; }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: radial-gradient(ellipse at 50% 60%, #3a2800 0%, #1a1209 65%);
+  }
+
+  .crown { font-size: 3rem; animation: float 3s ease-in-out infinite; margin-bottom: 1.5rem; filter: drop-shadow(0 0 18px #C9A84C99); }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .hero-label {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.65rem, 2vw, 0.85rem);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-name em { display: block; font-style: italic; color: var(--gold-light); font-size: clamp(1.8rem, 6vw, 4rem); }
+
+  .gold-line {
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeIn 1.2s ease 1s forwards;
+  }
+
+  .hero-date {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.2s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.75rem; letter-spacing: 0.25em; color: var(--gold-deep);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards, pulse 2.5s ease 2.5s infinite;
+  }
+
+  /* ---- ANIMATED TICKER ---- */
+  .ticker-section {
+    background: #100c05;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .ticker-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-deep);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .ticker-display {
+    min-height: 7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ticker-display {
+    position: relative;
+    min-height: 7rem;
+  }
+
+  .ticker-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 5vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    max-width: 740px;
+    line-height: 1.5;
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%) translateY(22px);
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.9s cubic-bezier(0.4,0,0.2,1), transform 0.9s cubic-bezier(0.4,0,0.2,1);
+    pointer-events: none;
+  }
+
+  .ticker-text.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0px);
+    pointer-events: auto;
+  }
+
+  .ticker-text .wish-gold {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  .ticker-dots { display: flex; gap: 8px; justify-content: center; margin-top: 2rem; }
+  .ticker-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-deep); transition: background 0.3s; }
+  .ticker-dot.active { background: var(--gold); }
+
+  /* ---- SHAREABLE CARD ---- */
+  .message-section {
+    background: linear-gradient(180deg, #1a1209, #241a08, #1a1209);
+    padding: 6rem 2rem;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .share-hint {
+    font-size: 0.9rem;
+    color: var(--gold-deep);
+    letter-spacing: 0.08em;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+
+  /* 9:16 WhatsApp status card */
+  .whatsapp-card {
+    width: min(340px, 88vw);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    background: linear-gradient(160deg, #1e1508 0%, #2e1f08 40%, #1a1209 100%);
+    border: 1px solid #C9A84C55;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2.2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+  }
+
+  .whatsapp-card:hover { box-shadow: 0 0 40px #C9A84C33; }
+
+  .whatsapp-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 15%, #C9A84C18 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 85%, #C9A84C14 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .wc-corner { position: absolute; width: 36px; height: 36px; border-color: var(--gold); border-style: solid; opacity: 0.5; }
+  .wc-corner.tl { top: 12px; left: 12px; border-width: 1.5px 0 0 1.5px; }
+  .wc-corner.tr { top: 12px; right: 12px; border-width: 1.5px 1.5px 0 0; }
+  .wc-corner.bl { bottom: 12px; left: 12px; border-width: 0 0 1.5px 1.5px; }
+  .wc-corner.br { bottom: 12px; right: 12px; border-width: 0 1.5px 1.5px 0; }
+
+  .wc-top { text-align: center; }
+  .wc-star { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+  .wc-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; }
+
+  .wc-mid { text-align: center; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .wc-hb { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 300; font-style: italic; color: var(--gold-light); line-height: 1.2; }
+  .wc-name { font-family: 'Cinzel', serif; font-size: clamp(0.95rem, 4vw, 1.25rem); font-weight: 600; color: var(--cream); letter-spacing: 0.06em; line-height: 1.3; }
+  .wc-divider { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .wc-msg { font-size: clamp(0.85rem, 3vw, 1rem); font-style: italic; color: #c8b88a; line-height: 1.75; text-align: center; font-weight: 300; }
+  .wc-bottom { text-align: center; }
+  .wc-flowers { font-size: 1.4rem; letter-spacing: 0.5rem; }
+
+  .save-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2rem;
+    padding: 0.7rem 1.8rem;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 2px;
+  }
+
+  .save-btn:hover { background: var(--gold); color: var(--dark); }
+
+  /* ---- WISH PHOTO CARDS ---- */
+  .wishes-section {
+    padding: 6rem 2rem;
+    background: #130e06;
+    text-align: center;
+  }
+
+  .wishes-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .wishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1050px;
+    margin: 3.5rem auto 0;
+  }
+
+  .wish-card {
+    border: 1px solid #C9A84C33;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, #2a1f0b 0%, #1a1209 100%);
+  }
+
+  .wish-card:hover { border-color: #C9A84C88; transform: translateY(-5px); }
+
+  /* Gold placeholder shown when image is missing */
+  .wish-card::before {
+    content: '✦';
+    font-size: 2.5rem;
+    color: var(--gold-deep);
+    position: absolute;
+    top: 38%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  /* ✏️ Each card image — replace src="image-one.jpg" etc. with your actual filenames */
+  .wish-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    z-index: 1;
+    filter: brightness(0.88) contrast(1.05);
+    transition: filter 0.5s, transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .wish-card:hover .wish-photo {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.06);
+  }
+
+  /* Deep gradient so text is always legible over any photo */
+  .wish-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      to bottom,
+      transparent 30%,
+      rgba(10,7,2,0.55) 58%,
+      rgba(10,7,2,0.88) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Text overlay sits at the bottom of the card */
+  .wish-body-inner {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 3;
+    padding: 1.4rem 1.3rem 1.5rem;
+    /* frosted glass panel */
+    background: rgba(15, 10, 3, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(201, 168, 76, 0.18);
+    transition: background 0.3s;
+  }
+
+  .wish-card:hover .wish-body-inner {
+    background: rgba(15, 10, 3, 0.55);
+  }
+
+  .wish-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .wish-body { font-size: 0.95rem; line-height: 1.7; color: #e0ceaa; font-weight: 300; }
+
+  /* ---- CANDLES ---- */
+  .candle-wrap { display: flex; justify-content: center; gap: 1.5rem; margin: 4rem 0 2rem; flex-wrap: wrap; }
+  .candle { display: flex; flex-direction: column; align-items: center; }
+  .flame {
+    width: 12px; height: 20px;
+    background: radial-gradient(ellipse at 50% 80%, #fff7cc, #f9c74f, #e07b00 70%, transparent 100%);
+    border-radius: 50% 50% 30% 30%;
+    animation: flicker 1.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px #f9c74faa);
+    margin-bottom: -2px;
+  }
+
+  @keyframes flicker { 0% { transform: skewX(-3deg) scaleY(1); opacity: 0.9; } 100% { transform: skewX(3deg) scaleY(1.08); opacity: 1; } }
+
+  .candle-body { width: 14px; height: 48px; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light), var(--gold-deep)); border-radius: 2px 2px 1px 1px; }
+  .candle-base { width: 20px; height: 5px; background: var(--gold-deep); border-radius: 0 0 3px 3px; }
+
+  /* ---- FOOTER ---- */
+  .footer { background: #0d0a04; padding: 4rem 2rem; text-align: center; border-top: 1px solid #C9A84C22; }
+  .footer-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 4vw, 2.2rem); font-style: italic; font-weight: 300; color: var(--gold-light); margin-bottom: 0.6rem; }
+  .footer-sub { font-size: 0.85rem; letter-spacing: 0.25em; color: var(--gold-deep); text-transform: uppercase; font-family: 'Cinzel', serif; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+  @media (max-width: 600px) { .wishes-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 420px) { .wishes-grid { grid-template-columns: 1fr; max-width: 340px; } }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="crown">👑</div>
+  <p class="hero-label">A Very Special Celebration</p>
+  <h1 class="hero-name">
+    Musisi Cathy<br>
+    <em>Damalie</em>
+  </h1>
+  <div class="gold-line"></div>
+  <p class="hero-date">Happy Birthday</p>
+  <p class="scroll-hint">↓ &nbsp; scroll &nbsp; ↓</p>
+</section>
+
+<!-- ===== ANIMATED WISHES TICKER ===== -->
+<section class="ticker-section">
+  <p class="ticker-eyebrow">Birthday wishes for you</p>
+  <div class="ticker-display" id="ticker-display"></div>
+  <div class="ticker-dots" id="ticker-dots"></div>
+</section>
+
+<!-- ===== SHAREABLE WHATSAPP CARD ===== -->
+<section class="message-section">
+  <p class="section-eyebrow">A message for you</p>
+  <p class="share-hint">Save &amp; share to your WhatsApp status ✨</p>
+
+  <div class="whatsapp-card" id="wa-card">
+    <div class="wc-corner tl"></div><div class="wc-corner tr"></div>
+    <div class="wc-corner bl"></div><div class="wc-corner br"></div>
+
+    <div class="wc-top">
+      <span class="wc-star">✦</span>
+      <p class="wc-label">A birthday blessing</p>
+    </div>
+
+    <div class="wc-mid">
+      <p class="wc-hb">Happy Birthday,</p>
+      <p class="wc-name">Musisi Cathy<br>Damalie</p>
+      <div class="wc-divider"></div>
+      <p class="wc-msg">
+        Your love, grace and warmth<br>
+        light up every room you enter.<br>
+        Today the world celebrates <em>you</em>.
+      </p>
+    </div>
+
+    <div class="wc-bottom">
+      <p class="wc-flowers">🌹 ✦ 🌹</p>
+    </div>
+  </div>
+
+  <div style="text-align:center">
+    <button class="save-btn" onclick="saveCard()">↓ &nbsp; Save image to share</button>
+  </div>
+</section>
+
+<!-- ===== WISH PHOTO CARDS ===== -->
+<section class="wishes-section">
+  <p class="section-eyebrow" style="font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:.5rem;">Celebrating you</p>
+  <h2 class="wishes-title">Wishing you...</h2>
+
+  <div class="candle-wrap" aria-hidden="true">
+    <div class="candle"><div class="flame" style="animation-delay:0s"></div><div class="candle-body"></div><div class="candle-base"></div></div>
+    <div class="candle"><div class="flame" style="animation-delay:0.3s"></div><div class="candle-body"></div><div class="candle-base"></div></div>
+    <div class="candle"><div class="flame" style="animation-delay:0.6s"></div><div class="candle-body"></div><div class="candle-base"></div></div>
+    <div class="candle"><div class="flame" style="animation-delay:0.1s"></div><div class="candle-body"></div><div class="candle-base"></div></div>
+    <div class="candle"><div class="flame" style="animation-delay:0.8s"></div><div class="candle-body"></div><div class="candle-base"></div></div>
+  </div>
+
+  <div class="wishes-grid">
+
+    <div class="wish-card">
+      <!-- ✏️ Change "photo_1.png" to your actual filename -->
+      <img class="wish-photo" src="photo_1.png" alt="Photo one" onerror="this.style.display='none'">
+      <div class="wish-body-inner">
+        <p class="wish-label">🌹 Love</p>
+        <p class="wish-body">A heart full of love from every person who has been blessed to know you.</p>
+      </div>
+    </div>
+
+    <div class="wish-card">
+      <!-- ✏️ Change "photo_2.png" to your actual filename -->
+      <img class="wish-photo" src="photo_2.png" alt="Photo two" onerror="this.style.display='none'">
+      <div class="wish-body-inner">
+        <p class="wish-label">✨ Joy</p>
+        <p class="wish-body">Laughter that fills every room and happiness in every little moment.</p>
+      </div>
+    </div>
+
+    <div class="wish-card">
+      <!-- ✏️ Change "photo_3.png" to your actual filename -->
+      <img class="wish-photo" src="photo_3.png" alt="Photo three" onerror="this.style.display='none'">
+      <div class="wish-body-inner">
+        <p class="wish-label">🕊️ Peace</p>
+        <p class="wish-body">Calm, contentment, and rest — you deserve every bit of it.</p>
+      </div>
+    </div>
+
+    
+
+    
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p class="footer-name">Musisi Cathy Damalie</p>
+  <p class="footer-sub">Celebrated with all the love in the world</p>
+</footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* PARTICLES */
+(function() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles;
+  const COLORS = ['#C9A84C','#E8CC80','#F5E9C4','#8A6820','#fff7cc'];
+
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+
+  function createParticles() {
+    const n = Math.floor((W * H) / 14000);
+    particles = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.4,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -(Math.random() * 0.5 + 0.1),
+      alpha: Math.random() * 0.7 + 0.2,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      life: Math.random() * 200 + 100, maxLife: 300,
+    }));
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (let p of particles) {
+      p.x += p.vx; p.y += p.vy; p.life--;
+      ctx.globalAlpha = p.alpha * (p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      if (p.life <= 0) { p.x = Math.random() * W; p.y = H + 10; p.life = p.maxLife; p.vy = -(Math.random() * 0.5 + 0.1); }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(tick);
+  }
+
+  resize(); createParticles(); tick();
+  window.addEventListener('resize', () => { resize(); createParticles(); });
+})();
+
+/* TICKER — smooth crossfade */
+(function() {
+  const wishes = [
+    { text: "May your day be as radiant as your smile", suffix: " 🌟" },
+    { text: "Wishing you a year filled with golden moments", suffix: " ✨" },
+    { text: "You are deeply loved, Mama — today and always", suffix: " 🌹" },
+    { text: "May every dream you carry finally come true", suffix: " 💫" },
+    { text: "Thank you for lighting up every life you touch", suffix: " 🕯️" },
+    { text: "Here's to you — extraordinary in every way", suffix: " 👑" },
+    { text: "May joy find you in every corner of this new year", suffix: " 🌸" },
+  ];
+
+  const display = document.getElementById('ticker-display');
+  const dotsWrap = document.getElementById('ticker-dots');
+
+  // Build two alternating text elements for crossfade
+  let elA = document.createElement('p');
+  let elB = document.createElement('p');
+  elA.className = 'ticker-text visible';
+  elB.className = 'ticker-text';
+  display.appendChild(elA);
+  display.appendChild(elB);
+
+  wishes.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'ticker-dot' + (i === 0 ? ' active' : '');
+    dotsWrap.appendChild(d);
+  });
+
+  const dots = dotsWrap.querySelectorAll('.ticker-dot');
+
+  let idx = 0;
+  let active = elA, inactive = elB;
+
+  function setText(el, w) {
+    el.innerHTML = w.text + '<span class="wish-gold">' + w.suffix + '</span>';
+  }
+
+  setText(active, wishes[0]);
+
+  function next() {
+    idx = (idx + 1) % wishes.length;
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+
+    setText(inactive, wishes[idx]);
+
+    // Start crossfade: fade out active, fade in inactive
+    active.classList.remove('visible');
+    inactive.classList.add('visible');
+
+    // Swap references
+    [active, inactive] = [inactive, active];
+  }
+
+  setInterval(next, 3200);
+})();
+
+/* SAVE WHATSAPP CARD */
+function saveCard() {
+  const card = document.getElementById('wa-card');
+  html2canvas(card, { scale: 3, backgroundColor: null, useCORS: true, logging: false })
+    .then(canvas => {
+      const a = document.createElement('a');
+      a.download = 'Happy_Birthday_Cathy.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    })
+    .catch(() => alert('To save: long-press / right-click the card and choose "Save image".'));
+}
+</script>
+</body>
+</html>
